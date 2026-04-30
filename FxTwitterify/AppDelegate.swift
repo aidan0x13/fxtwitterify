@@ -15,9 +15,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func setupMenuBarItem() {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "link", accessibilityDescription: "FxTwitterify")
-        item.button?.image?.isTemplate = true
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.button?.title = "fx"
+        item.button?.toolTip = "FxTwitterify"
 
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "Monitoring Clipboard", action: nil, keyEquivalent: ""))
