@@ -14,6 +14,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         startMonitoring()
     }
 
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openStatusMenu()
+        return true
+    }
+
     private func setupMenuBarItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.title = "fx"
@@ -82,5 +87,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.item(at: 0)?.title = isMonitoring ? "Monitoring Clipboard" : "Monitoring Paused"
         menu.item(at: 2)?.title = isMonitoring ? "Pause" : "Resume"
+    }
+
+    private func openStatusMenu() {
+        statusItem?.button?.performClick(nil)
     }
 }
