@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let pasteboard = NSPasteboard.general
@@ -27,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(NSMenuItem(title: "Monitoring Clipboard", action: nil, keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Pause", action: #selector(toggleMonitoring), keyEquivalent: "p"))
+        menu.addItem(NSMenuItem(title: "Start at Login", action: #selector(toggleStartAtLogin), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit FxTwitterify", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         item.menu = menu
@@ -81,11 +83,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updateMenuState()
     }
 
+    @objc private func toggleStartAtLogin() {
+        do {
+            if SMAppService.mainApp.status == .enabled {
+                try SMAppService.mainApp.unregister()
+            } else {
+                try SMAppService.mainApp.register()
+            }
+        } catch {
+            NSSound.beep()
+        }
+
+        updateMenuState()
+    }
+
     private func updateMenuState() {
         guard let menu = statusItem?.menu else { return }
 
         menu.item(at: 0)?.title = isMonitoring ? "Monitoring Clipboard" : "Monitoring Paused"
         menu.item(at: 2)?.title = isMonitoring ? "Pause" : "Resume"
+        menu.item(at: 3)?.state = SMAppService.mainApp.status == .enabled ? .on : .off
     }
 
     private func openStatusMenu() {
