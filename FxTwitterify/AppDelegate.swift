@@ -1,6 +1,5 @@
 import AppKit
 
-@main
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let pasteboard = NSPasteboard.general
     private var statusItem: NSStatusItem?
@@ -9,7 +8,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var isMonitoring = true
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)
         setupMenuBarItem()
         startMonitoring()
     }
